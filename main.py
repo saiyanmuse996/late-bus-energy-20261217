@@ -1,20 +1,25 @@
-"""Punctuality was available that morning; compatibility was not."""
-from pathlib import Path
+"""Bus came early: one entry, written verbatim for the blind judge."""
 
-EXCUSE = "My bus arrived on time, which caught us both off guard, so I let it go and waited for one that matched my energy."
+import os
 
+ENTRY = 'My bus came early, which felt like a trap, so I waited for the late one to keep our relationship honest.'
 
-def main() -> None:
-    assert len(EXCUSE) <= 140
-    for base in (Path("/output"), Path("output")):
-        try:
-            base.mkdir(parents=True, exist_ok=True)
-            (base / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
-            print(EXCUSE)
-            return
-        except OSError:
-            pass
-    raise RuntimeError("no writable output directory")
+assert 1 <= len(ENTRY) <= 140, len(ENTRY)
 
 
-main()
+def main():
+    try:
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
+
+
+if __name__ == "__main__":
+    main()
